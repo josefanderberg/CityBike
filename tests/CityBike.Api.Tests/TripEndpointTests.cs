@@ -31,7 +31,7 @@ public class TripEndpointTests : IDisposable
         await _client.PostAsync($"/api/trips/{tripId}/end", null);
 
     // Assert
-    Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
 
     var result = await response.Content.ReadFromJsonAsync<EndTripResponse>();
 
@@ -75,7 +75,7 @@ public class TripEndpointTests : IDisposable
 
     // Assert
     Assert.Equal(HttpStatusCode.OK, firstResponse.StatusCode);
-    Assert.Equal(HttpStatusCode.OK, secondResponse.StatusCode);
+    Assert.Equal(HttpStatusCode.Conflict, secondResponse.StatusCode);
 
     var firstResult =
         await firstResponse.Content.ReadFromJsonAsync<EndTripResponse>();

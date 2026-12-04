@@ -70,11 +70,17 @@ tripId result
      1 Completed
 ```
 
-Om samma resa avslutas igen returneras `AlreadyEnded`.
+Endpointen svarar med följande statuskoder:
 
-Om resan inte finns returneras `TripNotFound`.
+| Resultat        | Statuskod                 |
+| --------------- | ------------------------- |
+| `Completed`     | 200 OK                    |
+| `TripNotFound`  | 404 Not Found             |
+| `AlreadyEnded`  | 409 Conflict              |
+| `PaymentFailed` | 402 Payment Required      |
+| `InvalidTrip`   | 400 Bad Request           |
 
-Observera att endpointen för närvarande använder HTTP-statuskoden 200 även när en resa inte hittas.
+`Invoke-RestMethod` visar ett fel vid statuskoderna 4xx. I PowerShell 7 kan du lägga till `-SkipHttpErrorCheck` för att se svaret.
 
 ### Kör integrationstesterna
 

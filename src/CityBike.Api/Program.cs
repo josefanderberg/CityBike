@@ -47,11 +47,21 @@ app.MapPost("/api/trips/{id:int}/end", (int id, TripService service) =>
 {
     EndTripResult result = service.EndTrip(id);
 
-    return Results.Ok(new
+    var body = new
     {
         tripId = id,
         result = result.ToString()
-    });
+    };
+
+    return result switch
+    {
+        EndTripResult.Completed => Results.Ok(body),
+        EndTripResult.TripNotFound => Results.NotFound(body),
+        EndTripResult.AlreadyEnded => Results.Conflict(body),
+        EndTripResult.PaymentFailed => Results.Json(body, statusCode: StatusCodes.Status402PaymentRequired),
+        EndTripResult.InvalidTrip => Results.BadRequest(body),
+        _ => Results.StatusCode(StatusCodes.Status500InternalServerError)
+    };
 });
 
 app.Run();
