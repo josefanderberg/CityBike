@@ -5,6 +5,7 @@ namespace CityBike.Tests;
 
 public abstract class TripServiceTestBase
 {
+    protected const int TripId = 1;
     protected static readonly DateTime Start = new(2026, 12, 9, 10, 0, 0, DateTimeKind.Utc);
     protected readonly Mock<ITripRepository> Trips = new();
     protected readonly Mock<IPaymentClient> Payments = new();
@@ -20,13 +21,13 @@ public abstract class TripServiceTestBase
     {
         var trip = new Trip
         {
-            Id = 1,
+            Id = TripId,
             BikeId = 7,
             CustomerId = 42,
             StartedAtUtc = Start
         };
 
-        Trips.Setup(r => r.GetById(1)).Returns(trip);
+        Trips.Setup(r => r.GetById(TripId)).Returns(trip);
         return trip;
     }
 
