@@ -102,6 +102,12 @@ Följande tre integrationstester finns:
 
 Alla tre testerna är godkända.
 
+### Kör enhetstesterna
+
+```bash
+dotnet test tests/CityBike.Tests
+```
+
 ## Struktur
 
 ```text
@@ -115,8 +121,10 @@ CityBike/
 │
 └── tests/
     └── CityBike.Api.Tests/
-        Integrationstester med xUnit
-```
+    │   Integrationstester med xUnit
+    │
+    └── CityBike.Tests/
+        Enhetstester med xUnit och Moq```
 
 ## Viktigt om testdata
 
@@ -138,6 +146,8 @@ Dessa ska upptäckas genom tester och dokumenteras innan de eventuellt rättas.
 
 Ändra därför inte affärslogiken utan att först diskutera det i gruppen.
 
+Upptäckta fel dokumenteras i docs/fynd.md
+
 ## Arbetssätt
 
 - Pusha aldrig direkt till `main`.
@@ -152,7 +162,7 @@ Dessa ska upptäckas genom tester och dokumenteras innan de eventuellt rättas.
 - [x] Skapa `PriceCalculator`
 - [ ] Minst två domänklasser med affärslogik
 - [x] Skapa testprojekt med xUnit
-- [ ] Minst ett beroende mockat med Moq
+- [x] Minst ett beroende mockat med Moq
 - [x] Minst ett integrationstest mot en Web API-endpoint
 - [ ] Statisk kodanalys körd, fynd åtgärdade eller motiverade
 - [ ] Testplan (en sida): testnivåer samt GDPR- och CE-krav
