@@ -108,6 +108,8 @@ Alla tre testerna är godkända.
 dotnet test tests/CityBike.Tests
 ```
 
+`T5_EndTrip_WhenPaymentFails_TripRemainsActive` är avsiktligt röd. Den visar ett fel i `TripService`, som är dokumenterat i `docs/fynd.md`.
+
 ## Struktur
 
 ```text
@@ -120,11 +122,12 @@ CityBike/
 │       Web API, endpoints och simulerad betaltjänst
 │
 └── tests/
-    └── CityBike.Api.Tests/
+    ├── CityBike.Api.Tests/
     │   Integrationstester med xUnit
     │
     └── CityBike.Tests/
-        Enhetstester med xUnit och Moq```
+        Enhetstester med xUnit och Moq
+```
 
 ## Viktigt om testdata
 
@@ -146,7 +149,7 @@ Dessa ska upptäckas genom tester och dokumenteras innan de eventuellt rättas.
 
 Ändra därför inte affärslogiken utan att först diskutera det i gruppen.
 
-Upptäckta fel dokumenteras i docs/fynd.md
+Upptäckta fel dokumenteras i `docs/fynd.md`
 
 ## Arbetssätt
 
