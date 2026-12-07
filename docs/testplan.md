@@ -27,3 +27,16 @@ Det som INTE testas:
 ## Regelverk
 
 ## Kriterier för klart
+Ingångskriterier:
+
+1. Projektet bygger utan build errors.
+2. Alla i gruppen har klonat repot och kan köra testerna lokalt.
+
+Utgångskriterier:
+
+1. Varje regel T1-T6 har minst ett testfall (se Spårbarhet).
+2. dotnet test är grönt. Varje test med Skip pekar på ett fynd i docs/fynd.md.
+3. Fynden är rättade onsdag 9/12, och testerna till dem går igenom utan Skip.
+4. Statisk kodanalys är körd och fynden är åtgärdade eller motiverade i docs/kodanalys.md.
+5. Alla ändringar har kommit in på main-branchen via en granskad PR.
+6. Alla i gruppen har granskat minst en PR av en annan gruppmedlem.
