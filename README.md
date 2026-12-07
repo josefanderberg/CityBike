@@ -108,7 +108,7 @@ Alla tre testerna är godkända.
 dotnet test tests/CityBike.Tests
 ```
 
-`T5_EndTrip_WhenPaymentFails_TripRemainsActive` är överhoppad (`Skip`) tills felet i `TripService` har rättats. Felet är dokumenterat i `docs/fynd.md`.
+Tester som har hittat ett fel i `TripService` är överhoppade (`Skip`) tills felet har rättats. Skip-texten anger vilket fynd i `docs/fynd.md` testet hör till.
 
 ## Struktur
 
