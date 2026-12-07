@@ -60,3 +60,21 @@ Actual:   PaymentFailed
 **Konsekvens:** Via API:et svarar `POST /api/trips/{id}/end` med 500 Internal Server Error i stället för 400 Bad Request när sluttiden är en sekund eller mer före start. Precis före start debiteras kunden för en resa som inte kan ha ägt rum. Statuskoden och beloppet är kontrollerade med tillfälliga tester som inte ligger i repot.
 
 **Föreslagen rättning:** `EndTrip` ska jämföra sluttiden med starttiden innan priset räknas ut, och svara `InvalidTrip` utan att ta betalt om sluttiden ligger före starttiden.
+
+## Bugg 3 – Sekundbråk räknas inte som påbörjad minut
+
+- **Id:** Bugg 3
+- **Regel:** T3
+- **Hittat av:** Nicolina, med testet `T3_EndTrip_After60Point1Seconds_ChargesForTwoStartedMinutes`
+- **Allvar:** Hög. Fel pris kan beräknas och debiteras för en resa.
+- **Status:** Öppen. Testet är markerat med `Skip` tills felet rättas.
+
+**Förväntat resultat:** En resa som är 60,1 sekunder lång har påbörjat två minuter och ska kosta 15,00 kr.
+
+**Faktiskt resultat:** Resan beräknas som 60 sekunder och kostar 12,50 kr.
+
+**Orsak:** `TripService.EndTrip()` omvandlar tidsdifferensen till `int` innan priset beräknas. Då försvinner tiondelen av en sekund.
+
+**Konsekvens:** Resor som passerar en minutgräns med en del av en sekund kan få för lågt pris.
+
+**Föreslagen rättning:** Behåll sekundbråket tills antalet påbörjade minuter har beräknats, så att varje del av en ny minut räknas.
