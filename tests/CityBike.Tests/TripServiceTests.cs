@@ -19,7 +19,7 @@ public class TripServiceTests : TripServiceTestBase
     // Assert
     Assert.Equal(EndTripResult.Completed, result);
     Assert.Equal(Start + TimeSpan.FromMinutes(15), trip.EndedAtUtc);
-    Assert.NotNull(trip.Price);
+    Assert.Equal(47.50m, trip.Price);
 
     Trips.Verify(r => r.Save(trip), Times.Once);
     Payments.Verify(p => p.Charge(42, 47.50m), Times.Once);
