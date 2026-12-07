@@ -27,5 +27,8 @@ public class TripServiceT1T2Tests : TripServiceTestBase
 
         Assert.Equal(EndTripResult.AlreadyEnded, result);
         Payments.Verify(p => p.Charge(It.IsAny<int>(), It.IsAny<decimal>()), Times.Never());
+
+        Assert.Equal(Start + TimeSpan.FromMinutes(10), trip.EndedAtUtc);
+        Trips.Verify(r => r.Save(It.IsAny<Trip>()), Times.Never());
     }
 }
