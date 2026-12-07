@@ -27,3 +27,36 @@ Actual:   2026-12-09T10:15:00.0000000Z
 **Konsekvens:** Resan betraktas som avslutad även när betalningen misslyckas. Det förhindrar ett nytt betalningsförsök via samma metod. Via API:et får klienten 402 vid det första försöket, men ett nytt försök ger 409 (`AlreadyEnded`) och ingen ny betalning görs.
 
 **Föreslagen rättning:** Betalningen ska genomföras först. Resan ska bara markeras som avslutad och sparas när betalningen har lyckats.
+
+## Bugg 2: Sluttid före starttid ger inte InvalidTrip
+
+- **Id:** Bugg 2
+- **Regel:** T6
+- **Hittat av:** Josef, med testet `T6_EndTrip_WhenEndTimeIsBeforeStart_ReturnsInvalidTripAndDoesNotCharge`
+- **Allvar:** Hög. Kunden kan debiteras för en resa som inte är möjlig, och i övriga fall kraschar anropet.
+- **Status:** Öppen. Testet är markerat med `Skip` tills felet rättas (lektion 7).
+
+**Förväntat resultat:** När sluttiden ligger före starttiden ska `EndTrip` svara `InvalidTrip`, och ingen betalning ska göras.
+
+**Faktiskt resultat:**
+
+- 1 sekund och 300 sekunder före start: `EndTrip` kastar ett undantag i stället för att svara `InvalidTrip`.
+- 0,5 sekunder före start: `EndTrip` försöker ta betalt. Med en betaltjänst som lyckas blir resultatet `Completed`, och kunden debiteras 10 kr.
+
+**Felmeddelande:**
+
+```text
+System.ArgumentOutOfRangeException : Tiden får inte vara negativ. (Parameter 'seconds')
+```
+
+```text
+Assert.Equal() Failure: Values differ
+Expected: InvalidTrip
+Actual:   PaymentFailed
+```
+
+**Orsak:** `TripService.EndTrip()` kontrollerar inte att sluttiden ligger efter starttiden innan priset räknas ut. Stackspåret visar att den negativa tiden skickas vidare till `PriceCalculator.Calculate`. En del av en sekund före start behandlas som 0 sekunder, så att upplåsningsavgiften tas ut.
+
+**Konsekvens:** Via API:et svarar `POST /api/trips/{id}/end` med 500 Internal Server Error i stället för 400 Bad Request när sluttiden är en sekund eller mer före start. Precis före start debiteras kunden för en resa som inte kan ha ägt rum. Statuskoden och beloppet är kontrollerade med tillfälliga tester som inte ligger i repot.
+
+**Föreslagen rättning:** `EndTrip` ska jämföra sluttiden med starttiden innan priset räknas ut, och svara `InvalidTrip` utan att ta betalt om sluttiden ligger före starttiden.
