@@ -11,8 +11,8 @@ public class TripServiceTests : TripServiceTestBase
     // Arrange
     Trip trip = GivenTrip();
     GivenNow(TimeSpan.FromMinutes(15));
-    Payments.Setup(p => p.Charge(It.IsAny<int>(), It.IsAny<decimal>())).Returns(true);
-
+    // 15 minuter: 10 kr upplåsning + 15 × 2,50 kr = 47,50 kr
+    Payments.Setup(p => p.Charge(42, 47.50m)).Returns(true);
     // Act
     EndTripResult result = Service.EndTrip(1);
 
@@ -22,7 +22,7 @@ public class TripServiceTests : TripServiceTestBase
     Assert.NotNull(trip.Price);
 
     Trips.Verify(r => r.Save(trip), Times.Once);
-    Payments.Verify(p => p.Charge(trip.CustomerId, trip.Price!.Value), Times.Once);
+    Payments.Verify(p => p.Charge(42, 47.50m), Times.Once);
   }
 
   [Fact(Skip = "Bugg 1: Resan sparas som avslutad innan betalning, se docs/fynd.md")]
