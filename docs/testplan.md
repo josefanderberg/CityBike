@@ -47,9 +47,9 @@ Verktyg: xUnit, Moq och `WebApplicationFactory`. Båda testprojekten körs med `
 
 ## Miljö och data
 
-Testerna körs lokalt med .NET 10, ett projekt i taget: `dotnet test tests/CityBike.Tests` och `dotnet test tests/CityBike.Api.Tests`. Repot har ingen lösningsfil, så `dotnet test` i roten fungerar inte. Ingen databas, inget nätverk och ingen riktig betaltjänst behövs. Resorna ligger i minnet, och betalning och klocka ersätts med Moq eller enkla fakes. Klockan står fast på 9/12 2026 kl. 10.00 UTC, så att pristesterna ger samma svar varje gång.
+Testerna körs lokalt med .NET 10, ett projekt i taget: `dotnet test tests/CityBike.Tests` och `dotnet test tests/CityBike.Api.Tests`. Repot har ingen lösningsfil, så `dotnet test` i roten fungerar inte. Ingen databas, inget nätverk och ingen riktig betaltjänst behövs, och resorna ligger i minnet. I enhetstesterna styrs betalning och klocka med Moq, och integrationstesterna för `TripService` använder enkla fakes. Där står klockan fast på 9/12 2026 kl. 10.00 UTC, så att pristesterna ger samma svar varje gång. API-testerna använder API:ets egna registreringar: `FakePaymentClient`, som alltid godkänner betalningen, och systemklockan.
 
-All testdata är påhittad: kund-id 42, cykel-id 7 och resa-id 1, utan namn, e-post eller personnummer. API-testerna använder testresan med id 1 som API:et lägger in i utvecklingsmiljön.
+All testdata är påhittad, utan namn, e-post eller personnummer. Core-testerna använder kund-id 42, cykel-id 7 och resa-id 1. API-testerna använder testresan som API:et lägger in i utvecklingsmiljön (resa-id 1, kund-id 1, cykel-id 101).
 
 ## Roller och tidplan
 
