@@ -39,7 +39,7 @@ Verktyg: xUnit, Moq och `WebApplicationFactory`. Båda testprojekten körs med `
 | Sandra Jonsson | API och integrationstester för endpointen, T4 och T5, `docs/fynd.md`, rättning av T5-felet |
 | Josef Anderberg | T6 och integrationstester för `TripService`, rättning av T6-felet |
 
-Alla granskar varandras PR:er enligt en ring: John granskar Josef, Nicolina granskar Sandra, Sandra granskar Nicolina och Josef granskar John.
+Alla har granskat någons PR, minst 1 gång.
 
 **Tidplan**
 
