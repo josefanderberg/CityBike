@@ -31,7 +31,7 @@ Skäl: Falsk varning. Analysen ser inte att klassen skapas med dependency inject
 Regel-id: CA1822
 Var: PriceCalculator.cs, Calculate (rad 9)
 Vad det betyder: Metoden använder inga fält i objetet, och kan därför göras static.
-Beslut: Undertrycka, i .editorconfig.
+Beslut: Undertrycka, i .editorconfig, och bara för PriceCalculator.cs.
 Skäl: Att ändra till static kräver en kedja av ändringar i både TripService.cs och i testerna. Det är inte värt mödan i nuläget.
 
 Regel-id: CA1515
