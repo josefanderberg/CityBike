@@ -16,6 +16,14 @@ Det som INTE testas:
 
 ## Risker
 
+| Risk | Sannolikhet | Konsekvens | Värde | Motivering |
+|---|---:|---:|---:|---|
+| Fel belopp debiteras | 2 | 3 | 6 | Prisfel drabbar kunden direkt. |
+| Resa avslutas vid misslyckad betalning | 2 | 3 | 6 | Kunden kan inte försöka betala igen. |
+| Dubbel avslutning av resa | 2 | 2 | 4 | Kan ge fel status eller dubbel debitering. |
+| Obehörigt anrop till endpointen | 1 | 3 | 3 | Ett känt rese-id kan räcka för att avsluta en resa. |
+| Riktiga personuppgifter i testdata | 1 | 3 | 3 | Testdata får inte exponera personuppgifter i repot. |
+
 ## Testnivåer och verktyg
 
 Vi testar på två nivåer och lägger mest tid där risken är störst: betalning och pris.
@@ -27,6 +35,15 @@ Vi testar på två nivåer och lägger mest tid där risken är störst: betalni
 Verktyg: xUnit, Moq och `WebApplicationFactory`. Båda testprojekten körs med `dotnet test`.
 
 ## Spårbarhet
+
+| Regel | Testfall |
+|---|---|
+| T1 | `EndTrip_UnknownTrip_ReturnsTripNotFoundAndDoesNotCharge` |
+| T2 | `EndTrip_AlreadyEnded_ReturnsAlreadyEndedAndDoesNotCharge` |
+| T3 | `T3_EndTrip_AfterWholeSeconds_ChargesExpectedPrice`; `T3_EndTrip_After60Point1Seconds_ChargesForTwoStartedMinutes` |
+| T4 | `T4_EndTrip_WhenPaymentSucceeds_CompletesTripAndChargesOnce` |
+| T5 | `T5_EndTrip_WhenPaymentFails_TripRemainsActive` |
+| T6 | `T6_EndTrip_WhenEndTimeIsBeforeStart_ReturnsInvalidTripAndDoesNotCharge` |
 
 ## Miljö och data
 
