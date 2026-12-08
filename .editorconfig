@@ -1,0 +1,5 @@
+root = true
+
+[*.cs]
+# Skäl: Att göra metoden till static kräver ändringar i TripService.cs och det är inte värt det.
+dotnet_diagnostic.CA1822.severity = suggestion
