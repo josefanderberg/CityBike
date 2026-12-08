@@ -18,11 +18,34 @@ Det som INTE testas:
 
 ## Testnivåer och verktyg
 
+Vi testar på två nivåer och lägger mest tid där risken är störst: betalning och pris.
+
+- **Enhetstester (Core).** `TripService` och `PriceCalculator` testas med xUnit i `tests/CityBike.Tests`. Repository, betalning och klocka ersätts med Moq (`ITripRepository`, `IPaymentClient`, `IClock`), så att tid och betalresultat går att styra. Reglerna T1 till T6 prövas här, via en gemensam testbas.
+- **Integrationstester.** `TripServiceIntegrationTests` kör `TripService` tillsammans med `InMemoryTripRepository` och den riktiga `PriceCalculator`, med bara betalning och klocka ersatta. `tests/CityBike.Api.Tests` anropar `POST /api/trips/{id}/end` med `WebApplicationFactory` och kontrollerar statuskoderna 200, 404 och 409. API-testerna använder det minnesbaserade repositoryt och `FakePaymentClient`, så ingen riktig betalning görs. Eftersom `FakePaymentClient` alltid lyckas prövas betalningsfel (T5) endast på enhetsnivå, där Moq styr resultatet.
+- **System- och acceptanstester.** Görs inte automatiskt. Scenariot "avsluta en resa" kan köras för hand med kommandona i README.
+
+Verktyg: xUnit, Moq och `WebApplicationFactory`. Båda testprojekten körs med `dotnet test`.
+
 ## Spårbarhet
 
 ## Miljö och data
 
 ## Roller och tidplan
+
+| Person | Ansvar |
+|---|---|
+| John Sjödin | Gemensam testbas, T1 och T2, testplan, statisk kodanalys |
+| Nicolina Wegert | T3 (prisgränser), rättning av T3-felet |
+| Sandra Jonsson | API och integrationstester för endpointen, T4 och T5, `docs/fynd.md`, rättning av T5-felet |
+| Josef Anderberg | T6 och integrationstester för `TripService`, rättning av T6-felet |
+
+Alla har granskat minst en PR av en annan gruppmedlem.
+
+**Tidplan**
+
+- Tisdag 8/12: återstående tester och PR:er klara, granskade och mergade.
+- Onsdag 9/12: fynden rättas (lektion 7) och `main` fryses. Genomgång inför redovisningen.
+- Torsdag 10/12: muntlig redovisning och inlämning.
 
 ## Regelverk
 
