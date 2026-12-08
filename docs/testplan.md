@@ -47,6 +47,10 @@ Verktyg: xUnit, Moq och `WebApplicationFactory`. Båda testprojekten körs med `
 
 ## Miljö och data
 
+Testerna körs lokalt med .NET 10, ett projekt i taget: `dotnet test tests/CityBike.Tests` och `dotnet test tests/CityBike.Api.Tests`. Repot har ingen lösningsfil, så `dotnet test` i roten fungerar inte. Ingen databas, inget nätverk och ingen riktig betaltjänst behövs, och resorna ligger i minnet. I enhetstesterna styrs betalning och klocka med Moq, och integrationstesterna för `TripService` använder enkla fakes. Där står klockan fast på 9/12 2026 kl. 10.00 UTC, så att pristesterna ger samma svar varje gång. API-testerna använder API:ets egna registreringar: `FakePaymentClient`, som alltid godkänner betalningen, och systemklockan.
+
+All testdata är påhittad, utan namn, e-post eller personnummer. Core-testerna använder kund-id 42, cykel-id 7 och resa-id 1. API-testerna använder testresan som API:et lägger in i utvecklingsmiljön (resa-id 1, kund-id 1, cykel-id 101).
+
 ## Roller och tidplan
 
 | Person | Ansvar |
@@ -65,6 +69,12 @@ Alla har granskat minst en PR av en annan gruppmedlem.
 - Torsdag 10/12: muntlig redovisning och inlämning.
 
 ## Regelverk
+
+| Regel | Tekniskt val | Bevis |
+|---|---|---|
+| GDPR art. 5.1 c, uppgiftsminimering | Betaltjänsten får bara kund-id och belopp, inga namn eller kortuppgifter. | `T4_EndTrip_WhenPaymentSucceeds_CompletesTripAndChargesOnce` kontrollerar att `Charge(42, 47.50m)` anropas exakt en gång. |
+| CE-märkning (radioutrustningsdirektivet, EN 15194, batteriförordningen) | Gäller cykeln och styrenheten (S5), som inte finns i repot. Vi testar dem inte och påstår inte att de uppfyller kraven. | Avgränsningen under Syfte och omfattning. |
+| Cyber Resilience Act, kända sårbarheter i komponenter | Vi kontrollerar NuGet-paketen mot kända sårbarheter. | `dotnet list <projekt> package --vulnerable --include-transitive` gav inga träffar i något av de fyra projekten 8/12. |
 
 ## Kriterier för klart
 Ingångskriterier:
