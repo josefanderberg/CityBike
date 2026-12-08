@@ -1,0 +1,10 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+  CityBike.Core -> C:\TUC\repos\CityBike\src\CityBike.Core\bin\Debug\net10.0\CityBike.Core.dll
+  CityBike.Api -> C:\TUC\repos\CityBike\src\CityBike.Api\bin\Debug\net10.0\CityBike.Api.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.00

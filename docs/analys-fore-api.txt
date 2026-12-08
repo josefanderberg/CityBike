@@ -1,0 +1,21 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+C:\TUC\repos\CityBike\src\CityBike.Core\InMemoryTripRepository.cs(9,16): warning CA1062: In externally visible method 'void InMemoryTripRepository.Add(Trip trip)', validate parameter 'trip' is non-null before using it. If appropriate, throw an 'ArgumentNullException' when the argument is 'null'. (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1062) [C:\TUC\repos\CityBike\src\CityBike.Core\CityBike.Core.csproj]
+C:\TUC\repos\CityBike\src\CityBike.Core\InMemoryTripRepository.cs(19,16): warning CA1062: In externally visible method 'void InMemoryTripRepository.Save(Trip trip)', validate parameter 'trip' is non-null before using it. If appropriate, throw an 'ArgumentNullException' when the argument is 'null'. (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1062) [C:\TUC\repos\CityBike\src\CityBike.Core\CityBike.Core.csproj]
+C:\TUC\repos\CityBike\src\CityBike.Core\PriceCalculator.cs(9,20): warning CA1822: Member 'Calculate' does not access instance data and can be marked as static (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1822) [C:\TUC\repos\CityBike\src\CityBike.Core\CityBike.Core.csproj]
+  CityBike.Core -> C:\TUC\repos\CityBike\src\CityBike.Core\bin\Debug\net10.0\CityBike.Core.dll
+C:\TUC\repos\CityBike\src\CityBike.Api\FakePaymentClient.cs(6,14): warning CA1515: Because an application's API isn't typically referenced from outside the assembly, types can be made internal (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1515) [C:\TUC\repos\CityBike\src\CityBike.Api\CityBike.Api.csproj]
+C:\TUC\repos\CityBike\src\CityBike.Api\Program.cs(70,22): warning CA1515: Because an application's API isn't typically referenced from outside the assembly, types can be made internal (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1515) [C:\TUC\repos\CityBike\src\CityBike.Api\CityBike.Api.csproj]
+  CityBike.Api -> C:\TUC\repos\CityBike\src\CityBike.Api\bin\Debug\net10.0\CityBike.Api.dll
+
+Build succeeded.
+
+C:\TUC\repos\CityBike\src\CityBike.Core\InMemoryTripRepository.cs(9,16): warning CA1062: In externally visible method 'void InMemoryTripRepository.Add(Trip trip)', validate parameter 'trip' is non-null before using it. If appropriate, throw an 'ArgumentNullException' when the argument is 'null'. (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1062) [C:\TUC\repos\CityBike\src\CityBike.Core\CityBike.Core.csproj]
+C:\TUC\repos\CityBike\src\CityBike.Core\InMemoryTripRepository.cs(19,16): warning CA1062: In externally visible method 'void InMemoryTripRepository.Save(Trip trip)', validate parameter 'trip' is non-null before using it. If appropriate, throw an 'ArgumentNullException' when the argument is 'null'. (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1062) [C:\TUC\repos\CityBike\src\CityBike.Core\CityBike.Core.csproj]
+C:\TUC\repos\CityBike\src\CityBike.Core\PriceCalculator.cs(9,20): warning CA1822: Member 'Calculate' does not access instance data and can be marked as static (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1822) [C:\TUC\repos\CityBike\src\CityBike.Core\CityBike.Core.csproj]
+C:\TUC\repos\CityBike\src\CityBike.Api\FakePaymentClient.cs(6,14): warning CA1515: Because an application's API isn't typically referenced from outside the assembly, types can be made internal (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1515) [C:\TUC\repos\CityBike\src\CityBike.Api\CityBike.Api.csproj]
+C:\TUC\repos\CityBike\src\CityBike.Api\Program.cs(70,22): warning CA1515: Because an application's API isn't typically referenced from outside the assembly, types can be made internal (https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1515) [C:\TUC\repos\CityBike\src\CityBike.Api\CityBike.Api.csproj]
+    5 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.87

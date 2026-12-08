@@ -6,6 +6,7 @@ public class InMemoryTripRepository : ITripRepository
 
     public void Add(Trip trip)
     {
+        ArgumentNullException.ThrowIfNull(trip);
         _trips[trip.Id] = trip;
     }
 
@@ -16,6 +17,7 @@ public class InMemoryTripRepository : ITripRepository
 
     public void Save(Trip trip)
     {
+        ArgumentNullException.ThrowIfNull(trip);
         _trips[trip.Id] = trip;
     }
 }
