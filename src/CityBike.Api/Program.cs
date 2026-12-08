@@ -67,4 +67,6 @@ app.MapPost("/api/trips/{id:int}/end", (int id, TripService service) =>
 app.Run();
 
 // Gör Program tillgänglig för integrationstester
+#pragma warning disable CA1515 // Skäl: Som ovan, Program måste ses av testprojektet
 public partial class Program { }
+#pragma warning restore CA1515
