@@ -34,7 +34,7 @@ public class TripService
         }
 
         DateTime now = _clock.UtcNow;
-        int seconds = (int)(now - trip.StartedAtUtc).TotalSeconds;
+        int seconds = (int)Math.Ceiling((now - trip.StartedAtUtc).TotalSeconds);
         decimal price = _priceCalculator.Calculate(seconds);
 
         trip.EndedAtUtc = now;
