@@ -93,12 +93,23 @@ Utgångskriterier:
 
 ## Resultat
 
-**Antal tester per nivå:** 18 enhetstester i Core, 2 integrationstester för `TripService` och 3 API-integrationstester. Totalt körs 23 tester och alla är godkända utan `Skip`.
+Antal tester per nivå:
 
-**Fynd:** 3 totalt, 3 rättade. Bugg 1 (betalning före sparande), Bugg 2 (sluttid före starttid) och Bugg 3 (sekundbråk vid prissättning) är rättade och deras tester körs.
+- 18 enhetstester (TripService 14, InMemoryTripRepository 2, PriceCalculator 1, SystemClock 1)
+- 2 integrationstester för TripService
+- 3 integrationstester för API:et
 
-**Kodanalys:** 5 varningar före åtgärder och 0 varningar efter. Åtgärdade och undertryckta regler med skäl finns i `docs/kodanalys.md`.
+Totalt: 23 tester, alla godkända utan `Skip`.
 
-**Kodtäckning:** 94,8 % line coverage och 83,3 % branch coverage i CityBike.Core.
+Fynd: totalt 3, rättade 3.
 
-**Avvikelser från planen:** Under lektion 6 var tre tester tillfälligt överhoppade för att dokumentera fynden. I lektion 7 rättades felen i separata, granskade pull requests och testerna aktiverades igen. Alla testresultat ovan är från den färdiga versionen.
+Kodanalys: 5 varningar före och 0 efter.
+
+Kodtäckning: 95,3 % line coverage och 92,9 % branch coverage i CityBike.Core.
+
+Avvikelser från planen, och varför:
+
+- Kodanalysen gjordes före lektion 7, så fyra fynd åtgärdades i stället för fem.
+- Testerna döptes om och samlades den 9/12, så spårbarhetstabellen uppdaterades med de nya testnamnen.
+- Testplanen är längre än 700 ord eftersom den utökades med risker, spårbarhet, miljö, regelverk och resultat.
+- Utgångskriterium 5 är inte helt uppfyllt: PR #7 och #8 mergades utan granskning. De innehöll endast dokumentändringar och ingen kod. README:n ändrades dessutom direkt på main utan PR.
