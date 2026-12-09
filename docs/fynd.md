@@ -8,7 +8,7 @@ Nya fynd läggs längst ned i filen. Hämta main först för att undvika konflik
 - **Regel:** T5
 - **Hittat av:** Sandra, med testet `T5_EndTrip_WhenPaymentFails_TripRemainsActive`
 - **Allvar:** Hög. Det rör betalning, och kunden kan inte försöka betala igen.
-- **Status:** Öppen. Testet är markerat med `Skip` tills felet rättas (lektion 7).
+- **Status:** Rättad i `TripService.EndTrip`, och T5 körs utan `Skip`. Integrationstestet `EndTrip_PaymentFailsThenSucceeds_ReturnsPaymentFailedThenCompleted` har fortfarande `Skip` och tas bort av Josef.
 
 **Förväntat resultat:** Om betalningen misslyckas ska resan fortfarande vara pågående. Kunden ska kunna försöka igen.
 
