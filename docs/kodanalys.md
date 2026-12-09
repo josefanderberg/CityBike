@@ -39,7 +39,7 @@ Resultat av dotnet list package --vulnerable: inga sårbara paket i något av de
 
 ## Kodtäckning
 Före: 89,6% line coverage, 75% branch coverage i CityBike.Core. Lägst: SystemClock (0%) och PriceCalculator (54,5%).
-Efter: 94,8% line coverage, 83,3% branch coverage, med nya tester i CoverageGapTests.cs.
+Efter: 94,8% line coverage, 83,3% branch coverage, med nya tester i PriceCalculatorTests.cs och SystemClockTests.cs.
 
 ## Reflektion
 CA1062 var viktigast, då en NullReferenceException hade gett ett fel långt från anropet, i stället för ett tydligt fel direkt. CA1812 var minst användbar, eftersom den varnade för en klass som visst används, fast via DI. När FakePaymentClient blev internal dök två nya varningar upp, så en åtgärd kan behöva en ny analyskörning. Coverage visar vart det behövs tester, alltså kastet för negativ tid i PriceCalculator och hela SystemClock. Den säger däremot inget om huruvida testerna prövar rätt sak, och raderna som fortfarande räknas som otäckta i PriceCalculator är konstanter som används, så de räknas fel. En mätning gav dessutom en tom rapport vid ett tillfälle, så ett resultat behöver kontrolleras innan man litar på det. Analysen borde köras i CI vid varje pull request, så att varningarna syns innan koden mergas.

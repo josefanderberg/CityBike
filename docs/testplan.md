@@ -40,10 +40,10 @@ Verktyg: xUnit, Moq och `WebApplicationFactory`. Båda testprojekten körs med `
 |---|---|
 | T1 | `EndTrip_UnknownTrip_ReturnsTripNotFoundAndDoesNotCharge` |
 | T2 | `EndTrip_AlreadyEnded_ReturnsAlreadyEndedAndDoesNotCharge` |
-| T3 | `T3_EndTrip_AfterWholeSeconds_ChargesExpectedPrice`; `T3_EndTrip_After60Point1Seconds_ChargesForTwoStartedMinutes` |
-| T4 | `T4_EndTrip_WhenPaymentSucceeds_CompletesTripAndChargesOnce` |
-| T5 | `T5_EndTrip_WhenPaymentFails_TripRemainsActive` |
-| T6 | `T6_EndTrip_WhenEndTimeIsBeforeStart_ReturnsInvalidTripAndDoesNotCharge` |
+| T3 | `EndTrip_AfterWholeSeconds_ChargesExpectedPrice`; `EndTrip_After60Point1Seconds_ChargesForTwoStartedMinutes` |
+| T4 | `EndTrip_WhenPaymentSucceeds_CompletesTripAndChargesOnce` |
+| T5 | `EndTrip_WhenPaymentFails_TripRemainsActive` |
+| T6 | `EndTrip_WhenEndTimeIsBeforeStart_ReturnsInvalidTripAndDoesNotCharge` |
 
 ## Miljö och data
 
@@ -72,7 +72,7 @@ Alla har granskat minst en PR av en annan gruppmedlem.
 
 | Regel | Tekniskt val | Bevis |
 |---|---|---|
-| GDPR art. 5.1 c, uppgiftsminimering | Betaltjänsten får bara kund-id och belopp, inga namn eller kortuppgifter. | `T4_EndTrip_WhenPaymentSucceeds_CompletesTripAndChargesOnce` kontrollerar att `Charge(42, 47.50m)` anropas exakt en gång. |
+| GDPR art. 5.1 c, uppgiftsminimering | Betaltjänsten får bara kund-id och belopp, inga namn eller kortuppgifter. | `EndTrip_WhenPaymentSucceeds_CompletesTripAndChargesOnce` kontrollerar att `Charge(42, 47.50m)` anropas exakt en gång. |
 | CE-märkning (radioutrustningsdirektivet, EN 15194, batteriförordningen) | Gäller cykeln och styrenheten (S5), som inte finns i repot. Vi testar dem inte och påstår inte att de uppfyller kraven. | Avgränsningen under Syfte och omfattning. |
 | Cyber Resilience Act, kända sårbarheter i komponenter | Vi kontrollerar NuGet-paketen mot kända sårbarheter. | `dotnet list <projekt> package --vulnerable --include-transitive` gav inga träffar i något av de fyra projekten 8/12. |
 
