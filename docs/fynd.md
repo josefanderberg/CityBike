@@ -34,7 +34,7 @@ Actual:   2026-12-09T10:15:00.0000000Z
 - **Regel:** T6
 - **Hittat av:** Josef, med testet `T6_EndTrip_WhenEndTimeIsBeforeStart_ReturnsInvalidTripAndDoesNotCharge`
 - **Allvar:** Hög. Kunden kan debiteras för en resa som inte är möjlig, och i övriga fall kraschar anropet.
-- **Status:** Öppen. Testet är markerat med `Skip` tills felet rättas (lektion 7).
+- **Status:** Rättad. Testet körs utan `Skip`.
 
 **Förväntat resultat:** När sluttiden ligger före starttiden ska `EndTrip` svara `InvalidTrip`, och ingen betalning ska göras.
 
@@ -59,7 +59,7 @@ Actual:   PaymentFailed
 
 **Konsekvens:** Via API:et svarar `POST /api/trips/{id}/end` med 500 Internal Server Error i stället för 400 Bad Request när sluttiden är en sekund eller mer före start. Precis före start debiteras kunden för en resa som inte kan ha ägt rum. Statuskoden och beloppet är kontrollerade med tillfälliga tester som inte ligger i repot.
 
-**Föreslagen rättning:** `EndTrip` ska jämföra sluttiden med starttiden innan priset räknas ut, och svara `InvalidTrip` utan att ta betalt om sluttiden ligger före starttiden.
+**Rättning:** `TripService.EndTrip()` jämför nu sluttiden med starttiden direkt efter att klockan har lästs. Ligger sluttiden före starttiden svarar metoden `InvalidTrip`, innan priset räknas ut och innan någon betalning görs. I API:et ger `InvalidTrip` svaret 400 Bad Request.
 
 ## Bugg 3 – Sekundbråk räknas inte som påbörjad minut
 
