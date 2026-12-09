@@ -47,7 +47,7 @@ public class TripServiceIntegrationTests
         Assert.Equal(1, payments.Calls);
     }
 
-    [Fact(Skip = "Bugg 1: Resan sparas som avslutad innan betalning, se docs/fynd.md")]
+    [Fact]
     public void EndTrip_PaymentFailsThenSucceeds_ReturnsPaymentFailedThenCompleted()
     {
         // Arrange
