@@ -90,3 +90,15 @@ Utgångskriterier:
 4. Statisk kodanalys är körd och fynden är åtgärdade eller motiverade i docs/kodanalys.md.
 5. Alla ändringar har kommit in på main-branchen via en granskad PR.
 6. Alla i gruppen har granskat minst en PR av en annan gruppmedlem.
+
+## Resultat
+
+**Antal tester per nivå:** 18 enhetstester i Core, 2 integrationstester för `TripService` och 3 API-integrationstester. Totalt körs 23 tester och alla är godkända utan `Skip`.
+
+**Fynd:** 3 totalt, 3 rättade. Bugg 1 (betalning före sparande), Bugg 2 (sluttid före starttid) och Bugg 3 (sekundbråk vid prissättning) är rättade och deras tester körs.
+
+**Kodanalys:** 5 varningar före åtgärder och 0 varningar efter. Åtgärdade och undertryckta regler med skäl finns i `docs/kodanalys.md`.
+
+**Kodtäckning:** 94,8 % line coverage och 83,3 % branch coverage i CityBike.Core.
+
+**Avvikelser från planen:** Under lektion 6 var tre tester tillfälligt överhoppade för att dokumentera fynden. I lektion 7 rättades felen i separata, granskade pull requests och testerna aktiverades igen. Alla testresultat ovan är från den färdiga versionen.
