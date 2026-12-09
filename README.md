@@ -108,9 +108,7 @@ Alla tre testerna är godkända.
 dotnet test tests/CityBike.Tests
 ```
 
-Projektet har enhetstester för reglerna T1-T6, där repository, klocka och betaltjänst ersätts med Moq. Det har också två integrationstester som kör `TripService` med det riktiga `InMemoryTripRepository` och den riktiga `PriceCalculator`.
-
-Alla tester är godkända och inget test är överhoppat (`Skip`).
+Tester som har hittat ett fel i `TripService` är överhoppade (`Skip`) tills felet har rättats. Skip-texten anger vilket fynd i `docs/fynd.md` testet hör till.
 
 ## Struktur
 
@@ -145,11 +143,13 @@ Detta är en lösning för utveckling och testning, inte för produktion.
 
 ## Viktigt om TripService
 
-`TripService.cs` innehöll tre avsiktligt inlagda fel som ingick i kursens testuppgift. Vi hittade dem med tester som skrevs utifrån reglerna T3, T5 och T6.
+`TripService.cs` innehåller avsiktligt inlagda fel som ingår i kursens testuppgift.
 
-Felen beskrivs i `docs/fynd.md` och är rättade i PR #12 (T3), #13 (T5) och #14 (T6).
+Dessa ska upptäckas genom tester och dokumenteras innan de eventuellt rättas.
 
-Ändra inte affärslogiken utan att först diskutera det i gruppen.
+Ändra därför inte affärslogiken utan att först diskutera det i gruppen.
+
+Upptäckta fel dokumenteras i `docs/fynd.md`
 
 ## Arbetssätt
 
@@ -160,15 +160,15 @@ Felen beskrivs i `docs/fynd.md` och är rättade i PR #12 (T3), #13 (T5) och #14
 
 ## Att göra
 
-- [x] Projektstruktur med Core, Api och två testprojekt. Repot har ingen solution-fil, så projekten byggs och testas var för sig (se Kom igång)
+- [ ] Skapa solution och komplettera projektstrukturen vid behov
 - [x] Skapa Web API-projekt
 - [x] Skapa `PriceCalculator`
-- [x] Minst två domänklasser med affärslogik (`PriceCalculator` och `TripService`)
+- [ ] Minst två domänklasser med affärslogik
 - [x] Skapa testprojekt med xUnit
 - [x] Minst ett beroende mockat med Moq
 - [x] Minst ett integrationstest mot en Web API-endpoint
-- [x] Statisk kodanalys körd, fynd åtgärdade eller motiverade (`docs/kodanalys.md`)
-- [x] Testplan (en sida): testnivåer samt GDPR- och CE-krav (`docs/testplan.md`)
+- [ ] Statisk kodanalys körd, fynd åtgärdade eller motiverade
+- [ ] Testplan (en sida): testnivåer samt GDPR- och CE-krav
 - [x] Uppdatera "Kom igång" med exakta kommandon
 
 ## Gruppmedlemmar
