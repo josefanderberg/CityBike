@@ -4,7 +4,7 @@
 Antal varningar: 5 (3 i CityBike.Core, 2 i CityBike.Api). Analysresultat innan åtgärderna finns i docs/analys-fore.txt och docs/analys-fore-api.txt.
 
 ## Åtgärdade
-Analysen gjordes på tisdagen, före lektion 7, och hittade bara fem varningar. Fyra fynd åtgärdades och resten motiveras nedan, så det fanns inga fler att åtgärda.
+Analysen gjordes 8/12, före lektion 7, och hittade fem varningar. Av de fem varningarna åtgärdades tre (CA1062 på två ställen och CA1515 för FakePaymentClient), och två undertrycktes med motivering. Åtgärden gav dock två nya varningar, CA1852 och CA1812, varav en åtgärdades och en undertrycktes, och därför fanns det till slut inte fler än totalt fyra varningar som åtgärdades.
 
 Regel-id: CA1062
 Var: InMemoryTripRepository.cs, Add (rad 9) och Save (rad 19)
@@ -32,7 +32,7 @@ Var: Program.cs (rad 70)
 Skäl: Program måste vara public för att integrationstesterna ska nå den via WebApplicationFactory. Undertryckt med pragma.
 
 ## Efter
-Antal varningar: 0. Analysresultat i docs/analys-efter.txt. Analysen kördes igen efter rättningarna av fynden på onsdagens lektion, fortfarande 0 varningar.
+Antal varningar: 0. Analysresultat i docs/analys-efter.txt. Analysen kördes igen efter rättningarna av fynden på lektionen 9/12, fortfarande 0 varningar.
 
 ## Beroenden
 Resultat av dotnet list package --vulnerable: inga sårbara paket i något av de fyra projekten (CityBike.Core, CityBike.Api, CityBike.Tests, CityBike.Api.Tests).
