@@ -7,7 +7,7 @@ namespace CityBike.Tests;
 // T6: En sluttid före starttiden ger InvalidTrip och ingen betalning.
 public class TripServiceT6Tests : TripServiceTestBase
 {
-    [Theory(Skip = "Bugg 2: Sluttid före starttid ger inte InvalidTrip, se docs/fynd.md")]
+    [Theory]
     [InlineData(-0.5)]  // gränsvärde: en del av en sekund före start
     [InlineData(-1)]    // gränsvärde: en hel sekund före start
     [InlineData(-300)]  // långt före start: fem minuter

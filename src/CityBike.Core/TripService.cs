@@ -34,6 +34,12 @@ public class TripService
         }
 
         DateTime now = _clock.UtcNow;
+
+        if (now < trip.StartedAtUtc)
+        {
+            return EndTripResult.InvalidTrip;
+        }
+
         // Del av en sekund räknas som påbörjad minut.
         int seconds = (int)Math.Ceiling((now - trip.StartedAtUtc).TotalSeconds);
         decimal price = _priceCalculator.Calculate(seconds);
