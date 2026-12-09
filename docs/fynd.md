@@ -67,7 +67,7 @@ Actual:   PaymentFailed
 - **Regel:** T3
 - **Hittat av:** Nicolina, med testet `T3_EndTrip_After60Point1Seconds_ChargesForTwoStartedMinutes`
 - **Allvar:** Hög. Fel pris kan beräknas och debiteras för en resa.
-- **Status:** Rättad. Testet körs utan `Skip`.
+- **Status:** Rättad i PR #12. Testet körs utan `Skip`.
 
 **Förväntat resultat:** En resa som är 60,1 sekunder lång har påbörjat två minuter och ska kosta 15,00 kr.
 
