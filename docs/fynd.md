@@ -78,3 +78,7 @@ Actual:   PaymentFailed
 **Konsekvens:** Resor som passerar en minutgräns med en del av en sekund kan få för lågt pris.
 
 **Rättning:** `TripService.EndTrip()` avrundar nu tidsdifferensen uppåt till en hel sekund innan priset beräknas. Då räknas varje sekundbråk som en påbörjad minut.
+
+---
+
+**Notering om testnamnen:** Testerna döptes om 9/12, när testfilerna städades upp. T-prefixet togs bort, till exempel `T5_EndTrip_WhenPaymentFails_TripRemainsActive` som nu heter `EndTrip_WhenPaymentFails_TripRemainsActive`. Namnen ovan är de som testerna hade när fynden gjordes. De nuvarande namnen finns i testplanens avsnitt Spårbarhet.
