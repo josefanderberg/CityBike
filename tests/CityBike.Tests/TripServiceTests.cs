@@ -25,7 +25,7 @@ public class TripServiceTests : TripServiceTestBase
     Payments.Verify(p => p.Charge(42, 47.50m), Times.Once);
   }
 
-  [Fact(Skip = "Bugg 1: Resan sparas som avslutad innan betalning, se docs/fynd.md")]
+  [Fact]
   public void T5_EndTrip_WhenPaymentFails_TripRemainsActive()
   {
     // Arrange
