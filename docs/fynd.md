@@ -67,7 +67,7 @@ Actual:   PaymentFailed
 - **Regel:** T3
 - **Hittat av:** Nicolina, med testet `T3_EndTrip_After60Point1Seconds_ChargesForTwoStartedMinutes`
 - **Allvar:** Hög. Fel pris kan beräknas och debiteras för en resa.
-- **Status:** Öppen. Testet är markerat med `Skip` tills felet rättas.
+- **Status:** Rättad i PR #12. Testet körs utan `Skip`.
 
 **Förväntat resultat:** En resa som är 60,1 sekunder lång har påbörjat två minuter och ska kosta 15,00 kr.
 
@@ -77,4 +77,4 @@ Actual:   PaymentFailed
 
 **Konsekvens:** Resor som passerar en minutgräns med en del av en sekund kan få för lågt pris.
 
-**Föreslagen rättning:** Behåll sekundbråket tills antalet påbörjade minuter har beräknats, så att varje del av en ny minut räknas.
+**Rättning:** `TripService.EndTrip()` avrundar nu tidsdifferensen uppåt till en hel sekund innan priset beräknas. Då räknas varje sekundbråk som en påbörjad minut.

@@ -28,7 +28,7 @@ public class TripServiceT3Tests : TripServiceTestBase
     Payments.Verify(p => p.Charge(trip.CustomerId, expectedPrice), Times.Once);
   }
 
-  [Fact(Skip = "Bugg 3: Del av sekund tappas före prisberäkning, se docs/fynd.md")]
+  [Fact]
   public void T3_EndTrip_After60Point1Seconds_ChargesForTwoStartedMinutes()
   {
     // Arrange

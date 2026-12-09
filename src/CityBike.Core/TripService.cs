@@ -40,7 +40,8 @@ public class TripService
             return EndTripResult.InvalidTrip;
         }
 
-        int seconds = (int)(now - trip.StartedAtUtc).TotalSeconds;
+        // Del av en sekund räknas som påbörjad minut.
+        int seconds = (int)Math.Ceiling((now - trip.StartedAtUtc).TotalSeconds);
         decimal price = _priceCalculator.Calculate(seconds);
 
         bool paid = _payments.Charge(trip.CustomerId, price);
