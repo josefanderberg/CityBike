@@ -1,47 +1,41 @@
 # Kodanalys av CityBike
 
 ## Före
-Antal varningar: 5 (3 i CityBike.Core, 2 i CityBike.Api). Analysresultat innan åtgärderna finns i docs/analys-fore.txt och docs/analys-fore-api.txt. 
+Antal varningar: 5 (3 i CityBike.Core, 2 i CityBike.Api). Analysresultat innan åtgärderna finns i docs/analys-fore.txt och docs/analys-fore-api.txt.
 
-## Prioritering
+## Åtgärdade
+Analysen gjordes 8/12, före lektion 7, och hittade fem varningar. Av de fem varningarna åtgärdades tre (CA1062 på två ställen och CA1515 för FakePaymentClient), och två undertrycktes med motivering. Åtgärden gav dock två nya varningar, CA1852 och CA1812, varav en åtgärdades och en undertrycktes, och därför fanns det till slut inte fler än totalt fyra varningar som åtgärdades.
+
 Regel-id: CA1062
 Var: InMemoryTripRepository.cs, Add (rad 9) och Save (rad 19)
-Vad det betyder: En public metod använder en parameter utan att kontrollera att den inte är null.
-Beslut: Åtgärda.
-Skäl: Om Add eller Save anropas med null-parameter istället för en resa, så ger det ett NullReferenceException som blir svårt att spåra till sin källa. Med ThrowIfNull stoppas anropet direkt, och den saknade parametern anges. Två tester visar beteendet.
+Vad som ändrades: ArgumentNullException.ThrowIfNull(trip) först i båda metoderna. Ett anrop med null stoppas direkt och anger vilken parameter som saknas, i stället för ett NullReferenceException längre in. Två tester visar beteendet.
 
 Regel-id: CA1515
-Var: FakePaymentClient.cs
-Vad det betyder: Klassen behöver inte vara public utan kan göras internal.
-Beslut: Åtgärda.
-Skäl: Klassen används bara i API-projektet.
+Var: FakePaymentClient.cs (rad 6)
+Vad som ändrades: Klassen gjordes internal, eftersom den bara används i API-projektet.
 
 Regel-id: CA1852
 Var: FakePaymentClient.cs
-Vad det betyder: En internal klass utan barn kan göras sealed.
-Beslut: Åtgärda.
-Skäl: Varningen kom när klassen gjordes internal, och sealed är en ofarlig ändring.
+Vad som ändrades: Klassen gjordes sealed. Varningen kom när klassen blev internal.
 
+## Undertryckta eller planerade
 Regel-id: CA1812
 Var: FakePaymentClient.cs
-Vad det betyder: En internal klass verkar aldrig skapas.
-Beslut: Undertrycka med pragma runt klassen.
-Skäl: Falsk varning. Analysen ser inte att klassen skapas med dependency injection.
+Skäl: Falsk varning. Analysen ser inte att klassen skapas med dependency injection. Undertryckt med pragma runt klassen.
 
 Regel-id: CA1822
 Var: PriceCalculator.cs, Calculate (rad 9)
-Vad det betyder: Metoden använder inga fält i objetet, och kan därför göras static.
-Beslut: Undertrycka, i .editorconfig, och bara för PriceCalculator.cs.
-Skäl: Att ändra till static kräver en kedja av ändringar i både TripService.cs och i testerna. Det är inte värt mödan i nuläget.
+Skäl: Att ändra till static kräver en kedja av ändringar i både TripService.cs och i testerna. Det är inte värt mödan i nuläget. Undertryckt i .editorconfig, bara för PriceCalculator.cs.
 
 Regel-id: CA1515
 Var: Program.cs (rad 70)
-Vad det betyder: Klassen behöver inte vara public utan kan göras internal.
-Beslut: Undertrycka med pragma.
-Skäl: Program måste vara public för att integrationstesterna ska nå den via WebApplicationFactory.
+Skäl: Program måste vara public för att integrationstesterna ska nå den via WebApplicationFactory. Undertryckt med pragma.
 
 ## Efter
-Antal varningar: 0. Analysresultat i docs/analys-efter.txt.
+Antal varningar: 0. Analysresultat i docs/analys-efter.txt. Analysen kördes igen efter rättningarna av fynden på lektionen 9/12, fortfarande 0 varningar.
+
+## Beroenden
+Resultat av dotnet list package --vulnerable: inga sårbara paket i något av de fyra projekten (CityBike.Core, CityBike.Api, CityBike.Tests, CityBike.Api.Tests).
 
 ## Kodtäckning
 Före: 89,6% line coverage, 75% branch coverage i CityBike.Core. Lägst: SystemClock (0%) och PriceCalculator (54,5%).
